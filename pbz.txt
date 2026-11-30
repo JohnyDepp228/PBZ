@@ -1,0 +1,105 @@
+void reg::CreateDB(){
+    if (QSqlDatabase::contains("qt_sql_default_connection")) {
+        db = QSqlDatabase::database("qt_sql_default_connection");
+    }
+    else {
+        db = QSqlDatabase::addDatabase("QSQLITE");
+        db.setDatabaseName(QCoreApplication::applicationDirPath() + "/Users.db");
+    }
+    if (db.open()) {
+        QSqlQuery query(db);
+        QString str = "CREATE TABLE IF NOT EXISTS Users ("
+                      "login TEXT NOT NULL, "
+                      "password TEXT NOT NULL,"
+                      "name TEXT NOT NULL);";
+        query.exec(str);
+
+        QString str1 = "CREATE TABLE IF NOT EXISTS UsersHistory ("
+                      "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                      "login TEXT NOT NULL, "
+                      "image BLOB,"
+                      "answer TEXT);";
+        query.exec(str1);
+
+
+        db.close();
+    }
+
+}
+
+
+void reg::AddToDB(QString login,QString password,QString name){
+    QString tempLog = Encrypt(login,key);
+    QString tempPas = Encrypt(password,key);
+    QString tempName = Encrypt(name,key);
+    db.open();
+    db.transaction();
+    {
+    QSqlQuery AddData(db);
+    AddData.prepare("INSERT INTO Users(login, password, name) VALUES (:log,:pas,:nam)");
+    AddData.bindValue(":log",tempLog);
+    AddData.bindValue(":pas",tempPas);
+    AddData.bindValue(":nam",tempName);
+        if(AddData.exec()){
+            db.commit();
+        }
+        else{
+            db.rollback();
+        }
+    }
+    db.close();
+}
+
+QString login::GetName(QString login,QString password){
+    db.open();
+    {
+        QSqlQuery show(db);
+        show.prepare("SELECT * FROM Users WHERE login = :val1 AND password = :val2");
+        show.bindValue(":val1",login);
+        show.bindValue(":val2",password);
+        if(show.exec() && show.next())
+        {
+            name = show.value("name").toString();
+        }
+    }
+    db.close();
+    return name;
+}
+
+void HistoryIcon::SetHistoryText(QString login,int place){
+    db.open();
+    {
+        QSqlQuery SetText(db);
+        SetText.prepare("SELECT answer FROM UsersHistory WHERE login = :user LIMIT 1 OFFSET :offset");
+        SetText.bindValue(":user",login);
+
+        SetText.bindValue(":offset",place);
+        if(SetText.exec() && SetText.next()){
+                QString answer= SetText.value("answer").toString();
+                ui->text->setText(answer);
+        }
+        else
+        {
+            ui->text->setText("No answer");
+        }
+    }
+    db.close();
+}
+
+
+int HistoryIcon::HistoryCount(QString login){
+    db.open();
+    int count = 0;
+    {
+        QSqlQuery SetImag(db);
+        SetImag.prepare("SELECT * FROM UsersHistory WHERE login = :user");
+        SetImag.bindValue(":user",login);
+        if(SetImag.exec()){
+            while(SetImag.next()){
+                count++;
+            }
+        }
+    }
+    db.close();
+    return count;
+}
