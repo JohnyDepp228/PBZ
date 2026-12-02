@@ -36,6 +36,28 @@ void DBOperations::OpenDB() {
     }
 }
 
+int DBOperations::UpdateInDB(const std::string &name, const std::string &newStaff, int newPrice) {
+    if (name.empty() || newStaff.empty() || newPrice < 0) {
+        throw std::string("Invalid data for update");
+    }
+
+    sqlite3_stmt *stmt = nullptr;
+    std::string sql = "UPDATE SERM SET Staff = ?, Price = ? WHERE Name = ?;";
+
+    if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
+        return -1;
+    }
+
+    sqlite3_bind_text(stmt, 1, newStaff.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_int(stmt, 2, newPrice);
+    sqlite3_bind_text(stmt, 3, name.c_str(), -1, SQLITE_TRANSIENT);
+
+    int step_res = sqlite3_step(stmt);
+    sqlite3_finalize(stmt);
+
+    return (step_res == SQLITE_DONE) ? 0 : -1;
+}
+
 int DBOperations::AddToDB(const std::string &name,const std::string &staff,int price) {
     if (name.empty() || staff.empty() || price < 0) {
         throw std::string("Invalid data sent to DB");
@@ -50,7 +72,7 @@ int DBOperations::AddToDB(const std::string &name,const std::string &staff,int p
 
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-        return -1; 
+        throw std::string("Can't prepare sql injection");
     }
 
    
@@ -81,13 +103,13 @@ DBData DBOperations::ReadFormDB(const std::string &name) {
 
     sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
 
-    std::string sql = "SELECT Staff, Price FROM SERM WHERE Name = ?;";
+    std::string sql = "SELECT Staff, Price, DataOfRent FROM SERM WHERE Name = ?;";
 
     data.name = name;
 
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-        return {};
+        throw std::string("Can't prepare sql injection");
     }
 
    
@@ -101,6 +123,9 @@ DBData DBOperations::ReadFormDB(const std::string &name) {
         if (sqlite3_column_text(stmt, 0)) {
             data.staff = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 0));
         }
+        if (sqlite3_column_text(stmt, 2)) {
+        data.dateOfRent = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 2));
+    }
         
         data.price = sqlite3_column_int(stmt, 1);
          
@@ -134,7 +159,7 @@ int DBOperations::DelFromDB(const std::string &name) {
 
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-        return -1; 
+        throw std::string("Can't prepare sql injection");
     }
 
    
@@ -148,7 +173,7 @@ int DBOperations::DelFromDB(const std::string &name) {
         return 0; 
     } else {
         sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-        return -1; 
+        throw std::string("Can't delete form db");
     }
 }
 

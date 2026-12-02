@@ -8,7 +8,13 @@ int main(){
 
         DBData data;
 
-       data =  db.ReadFormDB("lox");
+        data =  db.ReadFormDB("lox");
+
+        std::cout << "Name\t "<< data.name << "\tPrice\t" << data.price<< "\tStaff\t" << data.staff << "\tData of rent\t" << data.dateOfRent << std::endl;
+
+        db.UpdateInDB("lox", "luzi", 1000);
+
+        data =  db.ReadFormDB("lox");
 
         std::cout << "Name\t "<< data.name << "\tPrice\t" << data.price<< "\tStaff\t" << data.staff;
 

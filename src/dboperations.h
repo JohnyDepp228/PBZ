@@ -9,6 +9,7 @@ struct DBData{
     std::string name;
     std::string staff;
     int price;
+    std::string dateOfRent;
 };
 
 class DBOperations
@@ -23,6 +24,8 @@ public:
     DBData ReadFormDB(const std::string &name);
 
     int DelFromDB(const std::string &name);
+
+    int UpdateInDB(const std::string &name, const std::string &newStaff, int newPrice);
 
 private:
     sqlite3 *db  = nullptr;
