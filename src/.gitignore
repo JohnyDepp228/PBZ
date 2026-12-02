@@ -1,1 +1,2 @@
-build_src-Debug/
+/build_src-Release
+/build_src-Debug
