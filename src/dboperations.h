@@ -5,6 +5,12 @@
 #include "sqlite/sqlite3.h"
 #include <string>
 
+struct DBData{
+    std::string name;
+    std::string staff;
+    int price;
+};
+
 class DBOperations
 {
 public:
@@ -13,7 +19,9 @@ public:
     void OpenDB();
 
     int AddToDB(const std::string &name,const std::string &staff,int price);
-    int ADDToDB(int data);
+
+    DBData ReadFormDB(const std::string &name);
+
 private:
     sqlite3 *db  = nullptr;
 };

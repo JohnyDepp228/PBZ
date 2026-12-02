@@ -1,6 +1,7 @@
 #include "dboperations.h"
 #include "sqlite/sqlite3.h"
 
+
 DBOperations::DBOperations()
 {
     OpenDB();
@@ -69,34 +70,55 @@ int DBOperations::AddToDB(const std::string &name,const std::string &staff,int p
     }
 }
 
-
-
-int DBOperations::ADDToDB(int data) {
+DBData DBOperations::ReadFormDB(const std::string &name) {
+    DBData data;
+    if (name.empty() ) {
+        throw std::string("Invalid param read to DB");
+    }
 
     sqlite3_stmt *stmt = nullptr;
 
 
     sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
 
-    std::string sql = "INSERT INTO SERM (Price) VALUES (?);";
+    std::string sql = "SELECT Staff, Price FROM SERM WHERE Name = ?;";
+
+    data.name = name;
 
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-        return -1; 
+        return {};
     }
 
    
-    sqlite3_bind_int(stmt, 1, data);
+    sqlite3_bind_text(stmt, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+
 
     int step_res = sqlite3_step(stmt);
-    sqlite3_finalize(stmt);
+    if (step_res == SQLITE_ROW) {
+        
+       
+        if (sqlite3_column_text(stmt, 0)) {
+            data.staff = reinterpret_cast<const char*>(sqlite3_column_text(stmt, 0));
+        }
+        
+        data.price = sqlite3_column_int(stmt, 1);
+         
+        } else if (step_res == SQLITE_DONE) {
+     
+            sqlite3_finalize(stmt);
+            return {}; 
+        } else {
+       
+            sqlite3_finalize(stmt);
+            throw std::string("Error while read");
+        }
 
-    if (step_res == SQLITE_DONE) {
-        sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
-        return 0; 
-    } else {
-        sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
-        return -1; 
-    }
+    
+        sqlite3_finalize(stmt);
+
+    return data;
 }
+
+
 
