@@ -11,6 +11,9 @@ public:
     DBOperations();
     ~DBOperations();
     void OpenDB();
+
+    int AddToDB(const std::string &name,const std::string &staff,int price);
+    int ADDToDB(int data);
 private:
     sqlite3 *db  = nullptr;
 };

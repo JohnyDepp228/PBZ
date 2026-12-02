@@ -4,7 +4,7 @@
 int main(){
     try{
         DBOperations db;
-        db.OpenDB();
+        db.AddToDB("lox", "Bicycle",100);
     }
     catch(std::string &msg){
         std::cout << msg;
