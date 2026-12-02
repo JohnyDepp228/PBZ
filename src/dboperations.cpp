@@ -120,5 +120,37 @@ DBData DBOperations::ReadFormDB(const std::string &name) {
     return data;
 }
 
+int DBOperations::DelFromDB(const std::string &name) {
+    if (name.empty()) {
+        throw std::string("Invalid data sent to DB");
+    }
+
+    sqlite3_stmt *stmt = nullptr;
+
+
+    sqlite3_exec(db, "BEGIN TRANSACTION;", nullptr, nullptr, nullptr);
+
+    std::string sql = "DELETE FROM SERM WHERE Name = ?;";
+
+    if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
+        sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
+        return -1; 
+    }
+
+   
+    sqlite3_bind_text(stmt, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+
+    int step_res = sqlite3_step(stmt);
+    sqlite3_finalize(stmt);
+
+    if (step_res == SQLITE_DONE) {
+        sqlite3_exec(db, "COMMIT;", nullptr, nullptr, nullptr);
+        return 0; 
+    } else {
+        sqlite3_exec(db, "ROLLBACK;", nullptr, nullptr, nullptr);
+        return -1; 
+    }
+}
+
 
 

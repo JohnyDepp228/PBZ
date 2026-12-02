@@ -12,6 +12,8 @@ int main(){
 
         std::cout << "Name\t "<< data.name << "\tPrice\t" << data.price<< "\tStaff\t" << data.staff;
 
+        db.DelFromDB("lox");
+
     }
     catch(std::string &msg){
         std::cout << msg;

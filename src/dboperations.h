@@ -22,6 +22,8 @@ public:
 
     DBData ReadFormDB(const std::string &name);
 
+    int DelFromDB(const std::string &name);
+
 private:
     sqlite3 *db  = nullptr;
 };
