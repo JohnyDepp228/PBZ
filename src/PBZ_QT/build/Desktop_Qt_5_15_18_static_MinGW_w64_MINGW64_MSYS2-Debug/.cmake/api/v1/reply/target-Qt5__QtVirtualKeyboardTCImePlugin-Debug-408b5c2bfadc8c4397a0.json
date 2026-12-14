@@ -1,0 +1,348 @@
+{
+	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "F:/msys2/mingw64/qt5-static/share/qt5/plugins/virtualkeyboard/libqtvirtualkeyboard_tcime.a"
+		}
+	],
+	"backtrace" : 13,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"find_package",
+			"set_property",
+			"_populate_VirtualKeyboard_plugin_properties"
+		],
+		"files" : 
+		[
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5VirtualKeyboard/Qt5VirtualKeyboard_QtVirtualKeyboardTCImePlugin.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5VirtualKeyboard/Qt5VirtualKeyboardConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Gui/Qt5Gui_QVirtualKeyboardPlugin.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Gui/Qt5GuiConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Widgets/Qt5WidgetsConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5/Qt5Config.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 6
+			},
+			{
+				"command" : 2,
+				"file" : 6,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"file" : 5,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 5,
+				"line" : 28,
+				"parent" : 2
+			},
+			{
+				"file" : 4,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 226,
+				"parent" : 4
+			},
+			{
+				"file" : 3,
+				"parent" : 5
+			},
+			{
+				"command" : 1,
+				"file" : 3,
+				"line" : 404,
+				"parent" : 6
+			},
+			{
+				"file" : 2,
+				"parent" : 7
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 8,
+				"parent" : 8
+			},
+			{
+				"file" : 1,
+				"parent" : 9
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 404,
+				"parent" : 10
+			},
+			{
+				"file" : 0,
+				"parent" : 11
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 12
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 28,
+				"parent" : 12
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 379,
+				"parent" : 14
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 74,
+				"parent" : 12
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"id" : "Qt5::QtVirtualKeyboardTCImePlugin::@6890427a1f51a3e7e1df",
+	"imported" : true,
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::VirtualKeyboard::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::Gui::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::Qml::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::Core::@6890427a1f51a3e7e1df"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5VirtualKeyboard.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Quick.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Gui.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libd3d11.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libdxgi.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libdxguid.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libqtlibpng.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libqtharfbuzz.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libcomdlg32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/liboleaut32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libimm32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libglu32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libopengl32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5QmlModels.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Qml.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Network.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libdnsapi.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libiphlpapi.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libssl.dll.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libcrypto.dll.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libgdi32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libcrypt32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libqttcime.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Core.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libmpr.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libuserenv.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libversion.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libz.dll.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libqtpcre2.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libzstd.dll.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libnetapi32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libws2_32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libadvapi32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libkernel32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libole32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libshell32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libuuid.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libuser32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libwinmm.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libglu32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libopengl32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libgdi32.a"
+		},
+		{
+			"backtrace" : 15,
+			"fragment" : "F:/msys2/mingw64/lib/libuser32.a"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::VirtualKeyboard::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::Gui::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::Qml::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 16,
+			"id" : "Qt5::Core::@6890427a1f51a3e7e1df"
+		}
+	],
+	"local" : true,
+	"name" : "Qt5::QtVirtualKeyboardTCImePlugin",
+	"nameOnDisk" : "libqtvirtualkeyboard_tcime.a",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sources" : [],
+	"type" : "MODULE_LIBRARY"
+}

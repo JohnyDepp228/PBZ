@@ -1,0 +1,301 @@
+{
+	"abstract" : true,
+	"artifacts" : 
+	[
+		{
+			"path" : "F:/msys2/mingw64/qt5-static/share/qt5/plugins/qmltooling/libqmldbg_profiler.a"
+		}
+	],
+	"backtrace" : 19,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_library",
+			"include",
+			"find_package",
+			"set_property",
+			"_populate_Qml_plugin_properties"
+		],
+		"files" : 
+		[
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Qml/Qt5Qml_QQmlProfilerServiceFactory.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Qml/Qt5QmlConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5QmlModels/Qt5QmlModelsConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Quick/Qt5QuickConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5VirtualKeyboard/Qt5VirtualKeyboardConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Gui/Qt5Gui_QVirtualKeyboardPlugin.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Gui/Qt5GuiConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5Widgets/Qt5WidgetsConfig.cmake",
+			"F:/msys2/mingw64/qt5-static/lib/cmake/Qt5/Qt5Config.cmake",
+			"CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 9,
+				"line" : 13,
+				"parent" : 0
+			},
+			{
+				"file" : 8,
+				"parent" : 1
+			},
+			{
+				"command" : 2,
+				"file" : 8,
+				"line" : 28,
+				"parent" : 2
+			},
+			{
+				"file" : 7,
+				"parent" : 3
+			},
+			{
+				"command" : 2,
+				"file" : 7,
+				"line" : 226,
+				"parent" : 4
+			},
+			{
+				"file" : 6,
+				"parent" : 5
+			},
+			{
+				"command" : 1,
+				"file" : 6,
+				"line" : 404,
+				"parent" : 6
+			},
+			{
+				"file" : 5,
+				"parent" : 7
+			},
+			{
+				"command" : 2,
+				"file" : 5,
+				"line" : 8,
+				"parent" : 8
+			},
+			{
+				"file" : 4,
+				"parent" : 9
+			},
+			{
+				"command" : 2,
+				"file" : 4,
+				"line" : 226,
+				"parent" : 10
+			},
+			{
+				"file" : 3,
+				"parent" : 11
+			},
+			{
+				"command" : 2,
+				"file" : 3,
+				"line" : 226,
+				"parent" : 12
+			},
+			{
+				"file" : 2,
+				"parent" : 13
+			},
+			{
+				"command" : 2,
+				"file" : 2,
+				"line" : 226,
+				"parent" : 14
+			},
+			{
+				"file" : 1,
+				"parent" : 15
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 404,
+				"parent" : 16
+			},
+			{
+				"file" : 0,
+				"parent" : 17
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 2,
+				"parent" : 18
+			},
+			{
+				"command" : 4,
+				"file" : 0,
+				"line" : 28,
+				"parent" : 18
+			},
+			{
+				"command" : 3,
+				"file" : 1,
+				"line" : 379,
+				"parent" : 20
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 74,
+				"parent" : 18
+			}
+		]
+	},
+	"codemodelVersion" : 
+	{
+		"major" : 2,
+		"minor" : 9
+	},
+	"id" : "Qt5::QQmlProfilerServiceFactory::@6890427a1f51a3e7e1df",
+	"imported" : true,
+	"interfaceCompileDependencies" : 
+	[
+		{
+			"backtrace" : 22,
+			"id" : "Qt5::Qml::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 22,
+			"id" : "Qt5::PacketProtocol::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 22,
+			"id" : "Qt5::Core::@6890427a1f51a3e7e1df"
+		}
+	],
+	"interfaceLinkLibraries" : 
+	[
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5PacketProtocol.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Qml.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Network.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libdnsapi.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libiphlpapi.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libssl.dll.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libcrypto.dll.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libgdi32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libcrypt32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libQt5Core.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libmpr.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libuserenv.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libversion.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libz.dll.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/qt5-static/lib//libqtpcre2.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libzstd.dll.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libnetapi32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libws2_32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libadvapi32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libkernel32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libole32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libshell32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libuuid.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libuser32.a"
+		},
+		{
+			"backtrace" : 21,
+			"fragment" : "F:/msys2/mingw64/lib/libwinmm.a"
+		},
+		{
+			"backtrace" : 22,
+			"id" : "Qt5::Qml::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 22,
+			"id" : "Qt5::PacketProtocol::@6890427a1f51a3e7e1df"
+		},
+		{
+			"backtrace" : 22,
+			"id" : "Qt5::Core::@6890427a1f51a3e7e1df"
+		}
+	],
+	"local" : true,
+	"name" : "Qt5::QQmlProfilerServiceFactory",
+	"nameOnDisk" : "libqmldbg_profiler.a",
+	"paths" : 
+	{
+		"build" : ".",
+		"source" : "."
+	},
+	"sources" : [],
+	"type" : "MODULE_LIBRARY"
+}

@@ -2,7 +2,9 @@
 #define DBOPERATIONS_H
 
 #pragma once
-#include "sqlite/sqlite3.h"
+extern "C" {
+    #include "sqlite/sqlite3.h"
+}
 #include <string>
 
 struct DBData{
