@@ -173,7 +173,7 @@ border-radius: 5px;</string>
          </widget>
         </item>
         <item>
-         <widget class="QLineEdit" name="price">
+         <widget class="QLineEdit" name="number">
           <property name="styleSheet">
            <string notr="true">
 background-color:  rgb(255, 255, 255);
@@ -181,7 +181,7 @@ color: rgb(85, 85, 127);
 border-radius: 5px;</string>
           </property>
           <property name="placeholderText">
-           <string>Цена</string>
+           <string>Номер </string>
           </property>
          </widget>
         </item>
@@ -310,10 +310,10 @@ border-radius: 5px;</string>
     <widget class="QWidget" name="layoutWidget_3">
      <property name="geometry">
       <rect>
-       <x>240</x>
-       <y>60</y>
+       <x>250</x>
+       <y>40</y>
        <width>221</width>
-       <height>108</height>
+       <height>124</height>
       </rect>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout_6">
@@ -391,6 +391,30 @@ border-radius: 5px;</string>
         </item>
         <item>
          <widget class="QLabel" name="foundprice">
+          <property name="styleSheet">
+           <string notr="true">border: none;</string>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_8">
+        <item>
+         <widget class="QLabel" name="label_11">
+          <property name="styleSheet">
+           <string notr="true">border: none;</string>
+          </property>
+          <property name="text">
+           <string>Номер:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="foundnumber">
           <property name="styleSheet">
            <string notr="true">border: none;</string>
           </property>

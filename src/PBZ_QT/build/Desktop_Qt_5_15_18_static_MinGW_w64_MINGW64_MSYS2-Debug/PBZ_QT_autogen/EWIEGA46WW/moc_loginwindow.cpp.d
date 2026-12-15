@@ -213,6 +213,7 @@ C:/Users/Boss/Desktop/PBZ/src/PBZ_QT/build/Desktop_Qt_5_15_18_static_MinGW_w64_M
   F:/msys2/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stdarg.h \
   F:/msys2/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h \
   F:/msys2/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/syslimits.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qabstractitemmodel.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qalgorithms.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qarraydata.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qatomic.h \
@@ -233,10 +234,13 @@ C:/Users/Boss/Desktop/PBZ/src/PBZ_QT/build/Desktop_Qt_5_15_18_static_MinGW_w64_M
   F:/msys2/mingw64/qt5-static/include/QtCore/qhash.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qhashfunctions.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qiodevice.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qitemselectionmodel.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qiterator.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qline.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qlist.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qlocale.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qlogging.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qmap.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qmargins.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qmetatype.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qnamespace.h \
@@ -251,7 +255,9 @@ C:/Users/Boss/Desktop/PBZ/src/PBZ_QT/build/Desktop_Qt_5_15_18_static_MinGW_w64_M
   F:/msys2/mingw64/qt5-static/include/QtCore/qrect.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qrefcount.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qregexp.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qregularexpression.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qscopedpointer.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qset.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qshareddata.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qsharedpointer.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qsharedpointer_impl.h \
@@ -266,6 +272,7 @@ C:/Users/Boss/Desktop/PBZ/src/PBZ_QT/build/Desktop_Qt_5_15_18_static_MinGW_w64_M
   F:/msys2/mingw64/qt5-static/include/QtCore/qsystemdetection.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qtcore-config.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qtypeinfo.h \
+  F:/msys2/mingw64/qt5-static/include/QtCore/qvariant.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qvarlengtharray.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qvector.h \
   F:/msys2/mingw64/qt5-static/include/QtCore/qversiontagging.h \
@@ -290,14 +297,36 @@ C:/Users/Boss/Desktop/PBZ/src/PBZ_QT/build/Desktop_Qt_5_15_18_static_MinGW_w64_M
   F:/msys2/mingw64/qt5-static/include/QtGui/qtgui-config.h \
   F:/msys2/mingw64/qt5-static/include/QtGui/qtguiglobal.h \
   F:/msys2/mingw64/qt5-static/include/QtGui/qtransform.h \
+  F:/msys2/mingw64/qt5-static/include/QtGui/qvalidator.h \
   F:/msys2/mingw64/qt5-static/include/QtGui/qwindowdefs.h \
   F:/msys2/mingw64/qt5-static/include/QtGui/qwindowdefs_win.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/QDialog \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/QListWidget \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/QListWidgetItem \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/QMainWindow \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/QMessageBox \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/QVBoxLayout \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qabstractitemdelegate.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qabstractitemview.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qabstractscrollarea.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qabstractslider.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qabstractspinbox.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qboxlayout.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qdialog.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qframe.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qgridlayout.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qlayout.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qlayoutitem.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qlistview.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qlistwidget.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qmainwindow.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qmessagebox.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qrubberband.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qsizepolicy.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qslider.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qstyle.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qstyleoption.h \
+  F:/msys2/mingw64/qt5-static/include/QtWidgets/qtabbar.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qtabwidget.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qtwidgets-config.h \
   F:/msys2/mingw64/qt5-static/include/QtWidgets/qtwidgetsglobal.h \

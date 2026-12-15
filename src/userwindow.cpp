@@ -27,6 +27,7 @@ void UserWindow::on_Find_clicked()
         ui->foundstaff->setText(QString::fromStdString(usersData.staff));
         ui->foundprice->setText(QString::number(usersData.price));
         ui->founddata->setText(QString::fromStdString(usersData.dateOfRent));
+        ui->foundnumber->setText(QString::fromStdString(usersData.number));
     }
 }
 
@@ -38,7 +39,9 @@ void UserWindow::on_addtodb_clicked()
 
     QString staff = ui->staff->text();
 
-    QString price = ui->price->text();
+    QString price = "NONE";
+
+    QString number = ui->number->text();
     if(name.isEmpty() || staff.isEmpty() || price.isEmpty()){
         QMessageBox::warning(this,"Invalid data","Can't add to DB cause of empty field");
     }
@@ -48,13 +51,13 @@ void UserWindow::on_addtodb_clicked()
             QMessageBox::warning(this,"Invalid data","Can't add to DB same name");
             ui->name->clear();
             ui->staff->clear();
-            ui->price->clear();
+            ui->number->clear();
         }
         else{
-            db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt());
+            db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt(),number.toStdString());
             ui->name->clear();
             ui->staff->clear();
-            ui->price->clear();
+            ui->number->clear();
         }
     }
 }

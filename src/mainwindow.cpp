@@ -25,7 +25,9 @@ void MainWindow::on_addtodb_clicked()
     QString staff = ui->staff->text();
 
     QString price = ui->price->text();
-        if(name.isEmpty() || staff.isEmpty() || price.isEmpty()){
+
+    QString number = ui->number->text();
+    if(name.isEmpty() || staff.isEmpty() || price.isEmpty() || number.isEmpty()){
             QMessageBox::warning(this,"Invalid data","Can't add to DB cause of empty field");
         }
         else{
@@ -35,12 +37,14 @@ void MainWindow::on_addtodb_clicked()
                 ui->name->clear();
                 ui->staff->clear();
                 ui->price->clear();
+                ui->number->clear();
             }
             else{
-                db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt());
+                db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt(),number.toStdString());
                 ui->name->clear();
                 ui->staff->clear();
                 ui->price->clear();
+                ui->number->clear();
             }
         }
 }
@@ -53,11 +57,13 @@ void MainWindow::on_Update_clicked()
     QString staff_2 = ui->staff_2->text();
 
     QString price_2 = ui->price_2->text();
-    if(name_2.isEmpty() || staff_2.isEmpty() || price_2.isEmpty()){
+
+     QString number = ui->number_2->text();
+    if(name_2.isEmpty() || staff_2.isEmpty() || price_2.isEmpty() || number.isEmpty()){
         QMessageBox::warning(this,"Invalid data","Can't add to DB cause of empty field");
     }
     else{
-        db.UpdateInDB(name_2.toStdString(),staff_2.toStdString(),price_2.toInt());
+        db.UpdateInDB(name_2.toStdString(),staff_2.toStdString(),price_2.toInt(),number.toStdString());
         ui->name_2->clear();
         ui->staff_2->clear();
         ui->price_2->clear();
@@ -95,6 +101,48 @@ void MainWindow::on_Find_clicked()
         ui->foundstaff->setText(QString::fromStdString(usersData.staff));
         ui->foundprice->setText(QString::number(usersData.price));
         ui->founddata->setText(QString::fromStdString(usersData.dateOfRent));
+        ui->foundnumber->setText(QString::fromStdString(usersData.number));
     }
 }
+
+
+void MainWindow::on_pushButton_clicked()
+{
+    try {
+        std::vector<DBData> allData = db.ReadAllFromDB();
+
+        QDialog *dialog = new QDialog(this);
+        dialog->setWindowTitle("Все записи из БД");
+        dialog->resize(650, 400);
+        dialog->setAttribute(Qt::WA_DeleteOnClose);
+
+        QVBoxLayout *layout = new QVBoxLayout(dialog);
+        QListWidget *listWidget = new QListWidget(dialog);
+        layout->addWidget(listWidget);
+
+        for (const auto &item : allData) {
+            QString rowText = QString("Имя: %1 | Персонал: %2 | Цена: %3 | Номер: %4 | Дата: %5")
+                                  .arg(QString::fromStdString(item.name))
+                                  .arg(QString::fromStdString(item.staff))
+                                  .arg(item.price)
+                                  .arg(QString::fromStdString(item.number))
+                                  .arg(QString::fromStdString(item.dateOfRent));
+
+            QListWidgetItem *listItem = new QListWidgetItem(rowText);
+
+            if (item.price == 0) {
+                listItem->setForeground(Qt::red);
+            }
+
+            listWidget->addItem(listItem);
+        }
+
+
+        dialog->exec();
+
+    } catch (const std::string &err) {
+        QMessageBox::warning(this, "Ошибка БД", QString::fromStdString(err));
+    }
+}
+
 
