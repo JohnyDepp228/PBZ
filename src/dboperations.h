@@ -19,9 +19,9 @@ struct DBData{
 class DBOperations
 {
 public:
-    DBOperations();
+    explicit DBOperations(const std::string &path = "../SERM.db");
     ~DBOperations();
-    void OpenDB();
+    void OpenDB(const std::string &path);
 
     int AddToDB(const std::string &name,const std::string &staff,int price,const std::string &number);
 
@@ -35,6 +35,11 @@ public:
 
 private:
     sqlite3 *db  = nullptr;
+
+    bool Exec(const char *sql);
+    long long FindId(const char *sql, const std::string &value);
+    bool Run(const char *sql, const std::vector<std::string> &params);
+    long long EquipmentId(const std::string &code, const std::string &title, bool allowRename);
 };
 
 #endif

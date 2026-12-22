@@ -18,6 +18,9 @@ set(PROJECT_SOURCES
         mainwindow.h
         mainwindow.ui
         dboperations.cpp
+        dboperations.h
+        loginwindow.h loginwindow.cpp loginwindow.ui
+        userwindow.h userwindow.cpp userwindow.ui
         ./sqlite/sqlite3.c
 )
 
@@ -40,9 +43,6 @@ else()
     else()
         add_executable(PBZ_QT
             ${PROJECT_SOURCES}
-            ./dboperations.h
-            loginwindow.h loginwindow.cpp loginwindow.ui
-            userwindow.h userwindow.cpp userwindow.ui
         )
     endif()
 endif()

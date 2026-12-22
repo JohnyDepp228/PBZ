@@ -40,7 +40,10 @@ void MainWindow::on_addtodb_clicked()
                 ui->number->clear();
             }
             else{
-                db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt(),number.toStdString());
+                if(db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt(),number.toStdString()) != 0){
+                    QMessageBox::warning(this,"Invalid data","Can't add to DB: item is rented or number belongs to another item");
+                    return;
+                }
                 ui->name->clear();
                 ui->staff->clear();
                 ui->price->clear();
@@ -63,7 +66,10 @@ void MainWindow::on_Update_clicked()
         QMessageBox::warning(this,"Invalid data","Can't add to DB cause of empty field");
     }
     else{
-        db.UpdateInDB(name_2.toStdString(),staff_2.toStdString(),price_2.toInt(),number.toStdString());
+        if(db.UpdateInDB(name_2.toStdString(),staff_2.toStdString(),price_2.toInt(),number.toStdString()) != 0){
+            QMessageBox::warning(this,"Invalid data","Can't update: record not found or item is rented");
+            return;
+        }
         ui->name_2->clear();
         ui->staff_2->clear();
         ui->price_2->clear();

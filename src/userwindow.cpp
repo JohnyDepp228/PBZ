@@ -42,7 +42,7 @@ void UserWindow::on_addtodb_clicked()
     QString price = "NONE";
 
     QString number = ui->number->text();
-    if(name.isEmpty() || staff.isEmpty() || price.isEmpty()){
+    if(name.isEmpty() || staff.isEmpty() || price.isEmpty() || number.isEmpty()){
         QMessageBox::warning(this,"Invalid data","Can't add to DB cause of empty field");
     }
     else{
@@ -54,7 +54,10 @@ void UserWindow::on_addtodb_clicked()
             ui->number->clear();
         }
         else{
-            db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt(),number.toStdString());
+            if(db.AddToDB(name.toStdString(),staff.toStdString(),price.toInt(),number.toStdString()) != 0){
+                QMessageBox::warning(this,"Invalid data","Can't add to DB: item is rented or number belongs to another item");
+                return;
+            }
             ui->name->clear();
             ui->staff->clear();
             ui->number->clear();

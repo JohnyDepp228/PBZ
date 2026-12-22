@@ -3,11 +3,11 @@
 
 
 TEST(DBoperationsClass, ADD) {
-    DBOperations db;
+    DBOperations db(":memory:");
     DBData data;
     try{
         std::string test = "test1";
-        db.AddToDB(test, "test1", 10);
+        db.AddToDB(test, "test1", 10, "01");
         data = db.ReadFormDB(test);
         ASSERT_EQ(data.name, test);
     }
@@ -18,11 +18,11 @@ TEST(DBoperationsClass, ADD) {
 
 TEST(DBoperationsClass, Delete) {
    
-    DBOperations db;
+    DBOperations db(":memory:");
     DBData data;
     try{
         std::string test = "test2";
-        db.AddToDB(test, "test1", 10);
+        db.AddToDB(test, "test1", 10, "01");
         db.DelFromDB(test);
         data = db.ReadFormDB(test);
         ASSERT_NE(data.name, test);
@@ -34,13 +34,13 @@ TEST(DBoperationsClass, Delete) {
 
 TEST(DBoperationsClass, Update){
 
-   DBOperations db;
+   DBOperations db(":memory:");
    DBData data;
     try{
         std::string test = "test1";
         std::string testStaff = "test3";
-        db.AddToDB(test, "test1", 10);
-        db.UpdateInDB(test,testStaff,0);
+        db.AddToDB(test, "test1", 10, "01");
+        db.UpdateInDB(test,testStaff,0,"01");
         data = db.ReadFormDB(test);
         ASSERT_EQ(data.staff, testStaff);
         ASSERT_EQ(data.price, 0);
